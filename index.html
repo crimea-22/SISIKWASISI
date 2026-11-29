@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- GitHub Pages cannot send security headers, so the policy is set here.
+       If you use a custom API domain (not *.netlify.app), replace https://*.netlify.app below. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.netlify.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Goodwill Giving – Give freely to the needy, sick and elderly</title>
+  <meta name="description" content="Give any amount you choose by M-Pesa to support the needy, the sick and the elderly. Voluntary, secure, no pressure.">
+  <meta name="theme-color" content="#0f6b4f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Goodwill Giving</h1>
+    <p>Give what you wish, when you wish, to help the needy, the sick and the elderly.</p>
+  </header>
+
+  <main>
+    <section class="card" id="formCard" aria-labelledby="giveHeading">
+      <h2 id="giveHeading">Make a gift</h2>
+      <p class="note">This is entirely voluntary. You can stop at any time and nothing is taken unless you enter your M-Pesa PIN on your own phone.</p>
+
+      <form id="giveForm" novalidate>
+        <label for="phone">Your M-Pesa number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" maxlength="16" required>
+
+        <fieldset>
+          <legend>Amount (KES) – you choose</legend>
+          <div class="chips" id="chips">
+            <button type="button" data-amount="50">50</button>
+            <button type="button" data-amount="100">100</button>
+            <button type="button" data-amount="200">200</button>
+            <button type="button" data-amount="500">500</button>
+            <button type="button" data-amount="1000">1,000</button>
+          </div>
+          <input id="amount" name="amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Or type any amount" required aria-label="Amount in Kenya shillings">
+        </fieldset>
+
+        <label class="check">
+          <input id="consent" type="checkbox" required>
+          <span>I am giving freely and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span>
+        </label>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="submit" class="primary" type="submit">Send M-Pesa prompt</button>
+        <p class="safe">🔒 We never ask for your M-Pesa PIN. You will enter it only on the M-Pesa prompt on your phone.</p>
+      </form>
+    </section>
+
+    <section class="card" id="statusCard" hidden aria-live="polite">
+      <div id="statusIcon" class="status-icon" aria-hidden="true">…</div>
+      <h2 id="statusTitle"></h2>
+      <p id="statusText"></p>
+      <button id="again" class="secondary" type="button" hidden>Back</button>
+    </section>
+
+    <p class="stats" id="stats" hidden></p>
+  </main>
+
+  <footer>
+    <p>Operated by AVENTUS TECHNOLOGY LIMITED.</p>
+    <p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
